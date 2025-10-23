@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The VN's To-Do List</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding-top: 50px;
+    }
+    .todo-container {
+        background: white;
+        padding: 20px;
+        border-radius: 16px;
+        width: 340px;
+        box-shadow: 0px 6px 16px rgba(0,0,0,0.2);
+        text-align: center; /* Center alignment */
+    }
+    h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #2575fc;
+    }
+    h2 {
+        margin: 5px 0 20px;
+        font-size: 20px;
+        color: #333;
+    }
+    input {
+        width: 65%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        padding: 8px 12px;
+        margin-left: 5px;
+        background: #2575fc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #1a5fd3;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+        text-align: left;
+    }
+    li {
+        background: #f8f9fa;
+        padding: 8px;
+        margin-bottom: 5px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .done {
+        text-decoration: line-through;
+        color: gray;
+    }
+    .delete-btn {
+        background: red;
+        padding: 4px 8px;
+        font-size: 12px;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="todo-container">
+    <h1>The Manjit</h1>
+    <h2>To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let taskText = input.value.trim();
+
+        if (taskText === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.textContent = taskText;
+
+        // Toggle done on click
+        li.addEventListener("click", function() {
+            li.classList.toggle("done");
+        });
+
+        // Delete button
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "X";
+        delBtn.classList.add("delete-btn");
+        delBtn.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(delBtn);
+        document.getElementById("taskList").appendChild(li);
+
+        input.value = "";
+    }
+
+    // Add task when pressing Enter key
+    document.getElementById("taskInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
